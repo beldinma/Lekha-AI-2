@@ -129,6 +129,7 @@ export function routes(link: PhoneLink, pc: AiKeys, messages: Msg[], image: stri
     }
     cloud.push({ name, key: o.key, url: `${o.base.replace(/\/+$/, '')}/chat/completions`, body });
   };
+  if (!image && (pilot || messages.length > 0) && /Android/i.test(navigator.userAgent)) add('Qwen3', { base: 'http://127.0.0.1:8080/v1', key: '', model: 'black' }, { chat_template_kwargs: { enable_thinking: false } });
   if (link.paid === 'other') {
     if (link.cloudKey) add('Your AI', { base: link.cloudBase, key: link.cloudKey, model: link.cloudModel });
     else if (pc.other) add('Your PC’s AI', pc.other);
@@ -224,11 +225,11 @@ const PATIENCE = 20_000; // a cloud that says nothing for this long hands over t
 export async function* answer(route: Route, messages: Msg[], image: string | null, signal: AbortSignal): AsyncGenerator<string> {
   if (!('url' in route)) return yield* native('gemma', gemmaArgs(messages, image), signal);
   const quiet = new AbortController();
-  const timer = setTimeout(() => quiet.abort(new Error('slow')), PATIENCE);
+  const timer = setTimeout(() => quiet.abort(new Error('slow')), route.name === 'Qwen3' ? 180_000 : PATIENCE);
   const both = AbortSignal.any([signal, quiet.signal]);
   const body = JSON.stringify({ ...route.body, stream: true });
   try {
-    for await (const line of NO_CORS.test(route.url)
+    for await (const line of (route.name === 'Qwen3' || NO_CORS.test(route.url))
       ? native('cloud', { url: route.url, key: route.key, body }, both)
       : web(route.url, route.key, body, both)) {
       const text = sseText(line);
