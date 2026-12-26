@@ -906,7 +906,7 @@ class PilotService : AccessibilityService() {
                 calls.add(c)
                 c.instanceFollowRedirects = false // the key goes nowhere else
                 c.connectTimeout = 8_000
-                c.readTimeout = 25_000
+                c.readTimeout = if (r.url.startsWith("http://127.0.0.1:8080/")) 180_000 else 25_000
                 c.requestMethod = "POST"
                 c.doOutput = true
                 c.setRequestProperty("Content-Type", "application/json")
