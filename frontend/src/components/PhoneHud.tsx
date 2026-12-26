@@ -102,7 +102,7 @@ export function PhoneHud(p: {
   const waiting = phase === 'thinking' && !(last?.role === 'ultron' && last.text);
   const head = p.heard || (waiting ? asked : talked && reply ? reply : p.vision ? '' : greeting(p.callMe));
   const size = head.length < 70 ? 'l' : head.length < 190 ? 'm' : 's';
-  const state = { idle: 'Tap the core to talk', listening: 'Listening', thinking: p.local ? 'Thinking on this phone. The first answer takes the longest.' : 'Thinking', speaking: 'Speaking' }[phase];
+  const state = { idle: 'Нажми на сферу, чтобы говорить', listening: 'Слушаю', thinking: p.local ? 'Думаю на телефоне. Первый ответ может занять больше времени.' : 'Думаю', speaking: 'Говорю' }[phase];
   const busy = phase === 'thinking' || phase === 'speaking';
   const typed = !!p.draft.trim();
   const note = last?.role === 'system' ? last.text : p.waking ? 'The humanoid is loading. It needs the internet for that.' : '';
@@ -122,8 +122,8 @@ export function PhoneHud(p: {
 
       <header className="ph-top">
         <div className="ph-id">
-          <b>ULTRON</b>
-          <span className={p.linked ? 'on' : ''}>{p.linked ? 'Linked to your PC' : 'Standalone'}</span>
+          <b>ЛЁХА</b>
+          <span className={p.linked ? 'on' : ''}>{p.linked ? 'Подключён к ПК' : 'Автономно'}</span>
         </div>
         <button className="ph-ico" onClick={p.onLook} aria-label={p.look === 'orb' ? 'Show the humanoid' : 'Show the orb'}>
           {p.look === 'orb' ? <PersonStanding size={22} /> : <Orbit size={22} />}
@@ -169,7 +169,7 @@ export function PhoneHud(p: {
           <Crosshair size={22} />
         </button>
         <label className="sr-only" htmlFor="ph-input">Message Ultron</label>
-        <input id="ph-input" value={p.draft} onChange={(e) => p.onDraft(e.target.value)} placeholder={p.pilot ? 'What should I do?' : p.vision ? 'Ask about this' : 'Ask Ultron'} autoComplete="off" enterKeyHint="send" />
+        <input id="ph-input" value={p.draft} onChange={(e) => p.onDraft(e.target.value)} placeholder={p.pilot ? 'Что сделать?' : p.vision ? 'Спроси об этом' : 'Спроси Лёху'} autoComplete="off" enterKeyHint="send" />
         {typed ? (
           <button type="submit" className="ph-go" aria-label="Send"><ArrowUp size={24} /></button>
         ) : (
@@ -186,7 +186,7 @@ export function PhoneHud(p: {
               <div className="ph-tabs" role="tablist">
                 {(['chat', 'activity', 'pc'] as const).map((t) => (
                   <button key={t} role="tab" aria-selected={p.sheet === t} onClick={() => p.onSheet(t)}>
-                    {{ chat: 'Chat', activity: 'Activity', pc: 'My PC' }[t]}
+                    {{ chat: 'Чат', activity: 'Действия', pc: 'Мой ПК' }[t]}
                   </button>
                 ))}
               </div>
@@ -224,12 +224,12 @@ export function PhoneHud(p: {
               <>
                 <p>First, allow it once: in Android’s Accessibility settings, open <b>Ultron Pilot</b> and switch it on. Then tap Pilot here again.</p>
                 <p className="ph-fine">Is it greyed out? Open Ultron’s App info in Android settings, tap the three dots, then “Allow restricted settings”.</p>
-                <button className="ph-start" onClick={() => (p.onPilotCard('close'), void allowPilot())}>Open Android settings</button>
+                <button className="ph-start" onClick={() => (p.onPilotCard('close'), void allowPilot())}>Открыть настройки Android</button>
               </>
             ) : (
               <>
                 <p className="ph-fine">Pilot sends the words on your screen to the AI you chose. It asks before it sends, buys or deletes, never types passwords, and stays out of banking apps. Stop it with STOP.</p>
-                <button className="ph-start" onClick={() => p.onPilotCard('start')}>Start Pilot</button>
+                <button className="ph-start" onClick={() => p.onPilotCard('start')}>Запустить Pilot</button>
                 <Lessons onRun={(name) => (p.onPilotCard('close'), p.onAsk(name))} />
               </>
             )}
