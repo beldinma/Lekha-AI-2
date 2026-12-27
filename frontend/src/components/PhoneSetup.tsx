@@ -41,32 +41,32 @@ export function PhoneSetup(p: { link: PhoneLink; step: SetupStep; onStep: (s: Se
       </header>
       {step === 'start' && (
         <>
-          <h2>How should I think?</h2>
-          <p>Pick one. Each has a free way, and you can add the others later.</p>
+          <h2>Какой ИИ использовать?</h2>
+          <p>Выберите способ подключения. Остальные можно добавить позже.</p>
           <button className="pu-way" onClick={p.onScan}>
             <Monitor size={26} aria-hidden />
-            <span><b>Link my PC</b><small>Already use Ultron there? Scan its code. Your AI keys and OmniRoute come along.</small></span>
+            <span><b>Подключить ПК</b><small>Already use Ultron there? Scan its code. Your Ключ APIs and OmniRoute come along.</small></span>
           </button>
           <button className="pu-way" onClick={() => setStep('key')}>
             {clouds.length ? <Check size={26} aria-hidden /> : <KeyRound size={26} aria-hidden />}
-            <span><b>AI key</b><small>{clouds.length ? `Ready: ${clouds.join(', ')}` : 'Free from OpenRouter, NVIDIA or Google. Or your own Claude or OpenAI.'}</small></span>
+            <span><b>Ключ API</b><small>{clouds.length ? `Ready: ${clouds.join(', ')}` : 'Free from OpenRouter, NVIDIA or Google. Or your own Claude or OpenAI.'}</small></span>
           </button>
           <button className="pu-way" onClick={() => setStep('gemma')}>
             {gemma?.state === 'ready' ? <Check size={26} aria-hidden /> : <Smartphone size={26} aria-hidden />}
-            <span><b>On this phone</b><small>{gemma?.state === 'ready' ? 'Ready: Google Gemma' : 'Google Gemma. No key, private, works offline. 2.5 GB.'}</small></span>
+            <span><b>На этом телефоне</b><small>{gemma?.state === 'ready' ? 'Ready: Google Gemma' : 'Google Gemma. No key, private, works offline. 2.5 GB.'}</small></span>
           </button>
           <button className={ready ? 'jv-reset jv-go' : 'jv-reset'} onClick={p.onClose}>{ready ? 'Done' : 'Later'}</button>
         </>
       )}
       {step === 'key' && (
         <>
-          <h2>Your AI keys</h2>
+          <h2>Your Ключ APIs</h2>
           <KeyStep link={link} onSave={p.onSave} />
         </>
       )}
       {step === 'gemma' && (
         <>
-          <h2>Gemma on this phone</h2>
+          <h2>Gemma на телефоне</h2>
           <GemmaStep link={link} gemma={gemma} onSave={p.onSave} onDone={() => setStep('start')} />
         </>
       )}
@@ -91,7 +91,7 @@ export function KeyStep({ link, onSave }: { link: PhoneLink; onSave: (l: PhoneLi
     const k = raw.trim();
     const owner = keyOwner(k);
     setKey(k);
-    if (!owner) return setNote('That isn’t an AI key. Keys start like this: OpenRouter sk-or-, NVIDIA nvapi-, Google AQ. or AIza, Claude sk-ant-api, OpenAI sk-proj-.');
+    if (!owner) return setNote('That isn’t an Ключ API. Keys start like this: OpenRouter sk-or-, NVIDIA nvapi-, Google AQ. or AIza, Claude sk-ant-api, OpenAI sk-proj-.');
     setBusy(true);
     setNote('Checking…');
     const problem = await tryKey(link, owner, k);
@@ -175,15 +175,15 @@ export function KeyStep({ link, onSave }: { link: PhoneLink; onSave: (l: PhoneLi
                   <li>Tap <b>{MAKE[b]}</b>, give it any name, then copy the key.</li>
                   <li>
                     Come back here and paste it.
-                    <button className="jv-reset jv-go" disabled={busy} onClick={() => void pasteKey().then(add).catch((e) => setNote(errorText(e)))}>Paste my key</button>
+                    <button className="jv-reset jv-go" disabled={busy} onClick={() => void pasteKey().then(add).catch((e) => setNote(errorText(e)))}>Вставить ключ</button>
                   </li>
                 </ol>
                 <form onSubmit={(e) => (e.preventDefault(), void add(key))}>
-                  <input type="password" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Or type it here" aria-label="AI key" autoComplete="off" />
+                  <input type="password" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Или введите здесь" aria-label="Ключ API" autoComplete="off" />
                   {key && <button className="jv-reset" disabled={busy}>Add</button>}
                 </form>
                 <p role="status">{note || 'The key stays on this phone and goes only to that service.'}</p>
-                {mine && <button className="jv-reset" onClick={() => (onSave({ ...link, [b]: '', paid: link.paid === b ? '' : link.paid }), show(null))}>Remove this key</button>}
+                {mine && <button className="jv-reset" onClick={() => (onSave({ ...link, [b]: '', paid: link.paid === b ? '' : link.paid }), show(null))}>Удалить ключ</button>}
               </>
             )}
           </section>
@@ -220,7 +220,7 @@ export function GemmaStep({ link, gemma, onSave, onDone }: { link: PhoneLink; ge
         <>
           <label className="pu-check">
             <input type="checkbox" checked={link.gemmaFirst} onChange={(e) => onSave({ ...link, gemmaFirst: e.target.checked })} />
-            <span><b>Always use Gemma first</b><small>Off: Gemma steps in when there is no internet or no key.</small></span>
+            <span><b>Использовать Gemma первой</b><small>Off: Gemma steps in when there is no internet or no key.</small></span>
           </label>
           {onDone && <button className="jv-reset jv-go" onClick={onDone}>Done</button>}
         </>
