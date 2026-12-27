@@ -22,8 +22,10 @@ jobs:
       - name: Check preinstalled Android SDK
         run: |
           echo "$ANDROID_HOME"
-          command -v sdkmanager
-          sdkmanager --version
+          SDKMANAGER="$(find "$ANDROID_HOME" -type f -path "*/bin/sdkmanager" | head -n 1)"
+          test -n "$SDKMANAGER" || { echo "Android command-line tools missing"; exit 1; }
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+          "$SDKMANAGER" --version
       - run: sdkmanager "platforms;android-37" "ndk;27.2.12479018" "build-tools;37.0.0"
       - uses: dtolnay/rust-toolchain@stable
         with:
