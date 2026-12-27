@@ -129,7 +129,7 @@ export function routes(link: PhoneLink, pc: AiKeys, messages: Msg[], image: stri
     }
     cloud.push({ name, key: o.key, url: `${o.base.replace(/\/+$/, '')}/chat/completions`, body });
   };
-  if (!image && (pilot || messages.length > 0) && /Android/i.test(navigator.userAgent)) add('Qwen3', { base: 'http://127.0.0.1:8080/v1', key: '', model: 'black' }, { chat_template_kwargs: { enable_thinking: false } });
+  if (!image && typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)) add('Qwen3', { base: 'http://127.0.0.1:8080/v1', key: '', model: 'black' }, { chat_template_kwargs: { enable_thinking: false } });
   if (link.paid === 'other') {
     if (link.cloudKey) add('Your AI', { base: link.cloudBase, key: link.cloudKey, model: link.cloudModel });
     else if (pc.other) add('Your PC’s AI', pc.other);
