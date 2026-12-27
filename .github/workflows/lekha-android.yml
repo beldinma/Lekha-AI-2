@@ -26,7 +26,10 @@ jobs:
           test -n "$SDKMANAGER" || { echo "Android command-line tools missing"; exit 1; }
           echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
           "$SDKMANAGER" --version
-      - run: sdkmanager "platforms;android-37" "ndk;27.2.12479018" "build-tools;37.0.0"
+      - name: Configure Android API 36 for test build
+        run: |
+          sdkmanager "platforms;android-36" "ndk;27.2.12479018" "build-tools;36.0.0"
+          sed -i -e "s/compileSdk = 37/compileSdk = 36/" -e "s/targetSdk = 37/targetSdk = 36/" android/src-tauri/gen/android/app/build.gradle.kts
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android
