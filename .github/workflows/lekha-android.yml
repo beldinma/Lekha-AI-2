@@ -19,7 +19,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - name: Check preinstalled Android SDK
+        run: |
+          echo "$ANDROID_HOME"
+          command -v sdkmanager
+          sdkmanager --version
       - run: sdkmanager "platforms;android-37" "ndk;27.2.12479018" "build-tools;37.0.0"
       - uses: dtolnay/rust-toolchain@stable
         with:
