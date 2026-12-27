@@ -81,7 +81,7 @@ const isMaleVoice = (id: string) => id[1] === 'm';
 export type Settings = {
   accent: Accent;
   ears: 'browser' | 'whisper'; // browser = Edge/Chrome cloud recognition, live + fast
-  lang: 'en-IN' | 'en-GB' | 'en-US' | 'hi-IN' | 'pt-BR';
+  lang: 'ru-RU' | 'en-IN' | 'en-GB' | 'en-US' | 'hi-IN' | 'pt-BR';
   engine: 'ultron' | 'browser' | 'kokoro';
   browserVoice: string; // '' = best British voice available
   kokoroVoice: string;
@@ -102,7 +102,7 @@ export type Settings = {
 const DEFAULTS: Settings = {
   accent: 'ultron',
   ears: 'browser',
-  lang: 'en-IN',
+  lang: 'ru-RU',
   engine: 'ultron',
   browserVoice: '',
   kokoroVoice: 'bm_george',
@@ -164,6 +164,7 @@ function loadSettings(): Settings {
 
 /** brief: for Gemma on the phone, which reads its rules slowly and has no PC setup to explain. */
 function systemPrompt(s: Settings, brief = false): string {
+  if (s.lang === 'ru-RU') return 'Ты Лёха, персональный помощник. Отвечай по-русски, кратко и точно. Не утверждай, что выполнил действие, если оно не выполнено. Для управления телефоном используется Pilot.';
   const length =
     s.replyStyle === 'short'
       ? 'Reply in one to three short spoken sentences.'
@@ -2464,7 +2465,7 @@ export function UltronPage() {
                 <select value={settings.lang} onChange={(e) => update({ lang: e.target.value as Settings['lang'] })}>
                   <option value="en-IN">English (India)</option>
                   <option value="en-GB">English (UK)</option>
-                  <option value="en-US">English (US)</option>
+                  <option value="ru-RU">Русский</option><option value="en-US">English (US)</option>
                   <option value="hi-IN">Hindi (Ultron replies in Hindi)</option>
                   <option value="pt-BR">Português (Brasil)</option>
                 </select>
